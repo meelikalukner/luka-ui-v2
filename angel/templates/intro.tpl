@@ -30,15 +30,34 @@ if(/^G-[A-Z0-9]+$/.test(gaId)){
 <style>
   /* HOME STYLE */
   #traffic-note {
-    position:fixed; z-index:6; pointer-events:none;
-    top:max(8px,env(safe-area-inset-top)); left:max(10px,env(safe-area-inset-left));
-    font:11px/1.3 Arial,sans-serif; color:#fff; opacity:.85;
+    position:fixed; z-index:6; display:flex; align-items:center;
+    left:max(6px,env(safe-area-inset-left)); bottom:max(6px,env(safe-area-inset-bottom));
+    color:#ffde59; font:12px/1.2 Arial,sans-serif; letter-spacing:-.02em;
+    text-shadow:0 0 5px currentColor; pointer-events:none; opacity:.78;
   }
-  main:target ~ #traffic-note {text-shadow:0 1px 3px #000,0 0 2px #000}
-  @media(max-width:900px),(max-aspect-ratio:1/1){
-    main:target ~ #traffic-note {top:auto;bottom:max(5px,env(safe-area-inset-bottom))}
+  #traffic-note button {
+    background:none; border:0; color:inherit; cursor:crosshair; pointer-events:auto;
+    width:44px; height:44px; padding:0; font:21px Arial; text-shadow:inherit;
+  }
+  #traffic-note span {filter:blur(.28px); max-width:min(60vw,220px)}
+  #traffic-note button[aria-expanded="false"] + span {opacity:0}
+  main:target ~ #traffic-note {color:var(--note-color); text-shadow:0 1px 3px #10051f,0 0 4px currentColor}
+  @media(max-width:850px) {
+    #home:not(:target) + #intro:has(#intro-sound:not([hidden])) ~ #traffic-note span {max-width:max(82px,50vw - 155px)}
+  }
+  @media(max-width:500px) {
+    #home:not(:target) + #intro:has(#intro-sound:not([hidden])) ~ #traffic-note {bottom:calc(max(4vh,env(safe-area-inset-bottom)) + 60px)}
+    #home:not(:target) + #intro:has(#intro-sound:not([hidden])) ~ #traffic-note span {max-width:65vw}
+  }
+  @media(max-aspect-ratio:1/1),(max-width:850px) {
     main:target:has(#transmission:not([hidden])) ~ #traffic-note {visibility:hidden}
   }
+  @media(prefers-reduced-motion:no-preference) {
+    #traffic-note {animation:note-in 1.2s ease-out both}
+    #traffic-note span {transition:opacity .55s}
+    @keyframes note-in {from {opacity:0}}
+  }
+
 </style>
 <style>
   #intro { background:#2300ff; display:grid; place-items:center; overflow:hidden; touch-action:pinch-zoom }

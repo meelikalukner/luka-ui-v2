@@ -142,6 +142,7 @@ function showTheme(index){
   const layer=photos[shot].parentElement
   home.dataset.shot=layer.dataset.id
   home.dataset.theme=shot
+  document.querySelector('#traffic-note')?.style.setProperty('--note-color',getComputedStyle(home).getPropertyValue('--green'))
   arrange()
   portrait.setAttribute('aria-label','Theme '+(shot+1)+' of '+photos.length+'. Next theme')
 }
@@ -579,3 +580,27 @@ window.addEventListener('pageshow',syncStream)
 window.addEventListener('hashchange',syncStream)
 syncStream()
 scheduleToast()
+
+const noteButton=document.querySelector('#traffic-note button')
+if(noteButton){
+  let timer
+  function reveal(open,temporary=false){
+    clearTimeout(timer)
+    noteButton.setAttribute('aria-expanded',String(open))
+    if(temporary)timer=setTimeout(()=>reveal(false),10000)
+  }
+  reveal(true,true)
+  noteButton.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='mouse')reveal(true)
+  })
+  noteButton.addEventListener('pointerleave',e=>{
+    if(e.pointerType==='mouse'&&!noteButton.matches(':focus-visible'))reveal(false)
+  })
+  noteButton.onfocus=()=>{if(noteButton.matches(':focus-visible'))reveal(true)}
+  noteButton.onblur=()=>reveal(false)
+  noteButton.onclick=()=> {
+    const open=noteButton.getAttribute('aria-expanded')==='false'
+    reveal(open,open)
+  }
+  noteButton.onkeydown=e=>{if(e.key==='Escape')reveal(false)}
+}

@@ -66,5 +66,8 @@ await writeFile(local(site?'../dist/index.html':'preview.html'),template
   .replace('<!-- HOME -->',()=>markup)
   .replace('/* HOMEPAGE */',()=>homepage)
   .replace('<!-- TRAFFIC NOTE -->',/^G-[A-Z0-9]+$/.test(config.measurementId.trim())
-    ? '<small id="traffic-note">we use Google Analytics cookies to measure site traffic.</small>' : '')
+    ? `<div id="traffic-note">
+      <button type="button" aria-label="Cookie notice" aria-controls="cookie-copy" aria-expanded="true">✧</button>
+      <span id="cookie-copy">this site uses cookies to measure traffic ⁺</span>
+    </div>` : '')
   .replace('/* TRANSITION */',()=>script))
