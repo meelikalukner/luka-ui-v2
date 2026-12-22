@@ -379,34 +379,12 @@ if(!presets.length){
   empty.textContent='vocal presets coming soon ♡'
   vocalFiles.append(empty)
 }
-// Only contact Stripe when the visitor opens the presets panel.
-function loadDonation(){
-  if(document.querySelector('#stripe-script'))return
-  const status=find('#stripe-status')
-  const script=document.createElement('script')
-  script.id='stripe-script'
-  script.src='https://js.stripe.com/v3/buy-button.js'
-  script.async=true
-  status.textContent='loading Stripe…'
-  script.onload=()=>{status.hidden=true}
-  script.onerror=()=>{
-    script.remove()
-    status.textContent='Couldn’t load Stripe. '
-    const retry=document.createElement('button')
-    retry.type='button'
-    retry.textContent='try again'
-    retry.onclick=loadDonation
-    status.append(retry)
-  }
-  document.head.append(script)
-}
 for(const button of document.querySelectorAll('[data-panel]')){
   const panel=find('#'+button.dataset.panel)
   button.setAttribute('aria-haspopup','dialog')
   button.setAttribute('aria-controls',panel.id)
   button.onclick=()=>{
     panel.showModal()
-    if(panel.id==='presets')loadDonation()
     if(panel.id==='guestbook'&&siteConfig.guestbook)loadPage(0)
     if(panel.id==='videos')tune(0)
     if(panel.id==='music')showCurrent()

@@ -25,7 +25,7 @@ For a server-free preview, open angel/index.html for the intro or angel/home.htm
 
 Edit angel/home.css, angel/home.js, angel/transition.js and the fragments in angel/templates/. Run `npm run build` to refresh the generated angel/preview.html, or `npm run dev` for watched local development. No installation step is required.
 
-The guestbook stores entries in the current browser. Opening Presets loads the same live Stripe donation button as the old site. Payments are real, even from the local preview. The live site and its API remain separate. The Angel preview still uses public/megahurtz.webp and the audio and video in elements/music/.
+The guestbook stores entries in the current browser. The themed Donate link in Presets opens the existing Stripe Payment Link in a new tab. Payments are real, even from the local preview. The live site and its API remain separate. The Angel preview still uses public/megahurtz.webp and the audio and video in elements/music/.
 
 ## Playlist labels
 

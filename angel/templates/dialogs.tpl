@@ -50,9 +50,8 @@
     <summary>vocals</summary>
     <ul id="vocal-files"></ul>
   </details>
-  <p>if you like my presets, you can support my music with a donation below <span>♡</span></p>
-  <div id="stripe-donation">
-    <stripe-buy-button buy-button-id="buy_btn_1Rx8t12EogP5gMsZF1SqAngN" publishable-key="pk_live_51Rx8ME2EogP5gMsZGZ173bLva7PfsYv416Wx32QBLwgDG5XapdydF2TjxFCbAfWexu7Q5WBMUhURjkMS9QKfdlKQ00SKhTt3Zp"></stripe-buy-button>
-    <p id="stripe-status" role="status">loading Stripe…</p>
-  </div>
+  <p>if you like my presets, you can support my music with a donation below</p>
+  <a id="stripe-donation" href="https://buy.stripe.com/4gMcMY9Kc24c9155Tf3wQ00" target="_blank" rel="noopener noreferrer" aria-label="Donate via Stripe (opens in a new tab)">
+    <span aria-hidden="true">♡</span> donate
+  </a>
 </dialog>
