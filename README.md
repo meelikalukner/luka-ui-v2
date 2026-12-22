@@ -27,6 +27,10 @@ Edit angel/home.css, angel/home.js, angel/transition.js and the fragments in ang
 
 The guestbook stores entries in the current browser. Opening Presets loads the same live Stripe donation button as the old site. Payments are real, even from the local preview. The live site and its API remain separate. The Angel preview still uses public/megahurtz.webp and the audio and video in elements/music/.
 
+## Playlist labels
+
+Edit the title on the right of each filename in `angel/track-titles.json`. This changes only the playlist rows. Unlisted files use a cleaned filename. Rebuild the preview or Docker image after editing.
+
 ## Vocal presets
 
 Put release-ready `.fst` or `.zip` files directly in `elements/presets/vocals/`. The Vocals list uses the filenames as download links. With `npm run dev`, refresh after the server restarts. With `npm start`, restart manually. Include the folder in the hosted build source. The build copies the downloads to `dist/presets/vocals/`.

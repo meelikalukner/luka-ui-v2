@@ -25,7 +25,7 @@
   <footer><span id="channel"></span><a target="_blank" rel="noopener" href="https://www.youtube.com/@lukastarkiller">more on youtube ↗</a></footer>
 </dialog>
 <dialog id="guestbook" class="deck"><h2>guestbook</h2>
-  <p id="storage" role="status">Prototype • entries stay in this browser.</p>
+  <p id="storage" role="status"></p>
   <form><input name="name" required maxlength="50" placeholder="your name" aria-label="Name"><textarea name="message" required maxlength="500" placeholder="leave a message…" aria-label="Message"></textarea><button>sign guestbook ✎</button></form>
   <div id="notes" aria-live="polite"></div>
   <div id="pages" hidden><button type="button" id="newer">← newer</button><button type="button" id="older">older →</button></div>

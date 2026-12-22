@@ -159,7 +159,7 @@ window.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowLeft')cycle(e.key==='ArrowRight'?1:-1)
 })
 const audio=find('audio'),movie=find('video')
-const {audio:names,video:clips}=MEDIA_LIBRARY
+const {audio:names,video:clips,titles}=MEDIA_LIBRARY
 
 if(siteConfig.mediaBase)audio.crossOrigin='anonymous'
 if(location.protocol==='file:')find('#links img').src='../public/megahurtz.webp'
@@ -224,7 +224,7 @@ audio.onplay=audio.onpause=()=>{
 names.forEach((file,n)=>{
   const button=document.createElement('button')
   button.title=file
-  button.textContent=title(file)
+  button.textContent=titles[file] || title(file)
   button.onclick=()=>current===n?toggle():choose(n)
   list.append(button)
 })
@@ -469,6 +469,7 @@ async function loadPage(index){
 find('#newer').onclick=()=>loadPage(page-1)
 find('#older').onclick=()=>loadPage(page+1)
 if(!siteConfig.guestbook){
+  statusText.textContent='Prototype • entries stay in this browser.'
   try{notes.push(...JSON.parse(localStorage.getItem('bling-notes')||'[]'))}catch{}
   showNotes(notes)
 }

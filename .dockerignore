@@ -7,6 +7,7 @@
 !angel/*.webp
 !angel/signature.png
 !angel/catalog.json
+!angel/track-titles.json
 !angel/templates/
 !angel/templates/*.tpl
 !angel/stickers/
