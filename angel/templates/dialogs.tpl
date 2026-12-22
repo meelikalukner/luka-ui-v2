@@ -45,7 +45,7 @@
 <dialog id="merch" class="deck"><p><span aria-hidden="true">★</span> coming soon <span aria-hidden="true">★</span></p></dialog>
 <dialog id="presets" class="deck">
   <h2>presets</h2>
-  <p>my free vocal presets work with the latest version of FL Studio. open vocals to download them.</p>
+  <p>my free presets work with the latest version of FL Studio</p>
   <details>
     <summary>vocals</summary>
     <ul id="vocal-files"></ul>

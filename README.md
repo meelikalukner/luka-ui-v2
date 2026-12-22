@@ -15,7 +15,7 @@ docker build -t luka-ui-v2 .
 docker run --rm -p 127.0.0.1:3113:3112 -e MEDIA_BASE_URL=https://media.example.com luka-ui-v2 node angel/serve.mjs --container --site
 ~~~
 
-The standalone static build remains available for Netlify or Cloudflare Pages.
+Netlify runs a static build directly from GitHub without Docker.
 
 ## Local Node preview
 
@@ -42,12 +42,12 @@ Keep the existing site and Railway database in place. These steps are separate f
 ### Domain and media
 
 1. Register the new domain with Squarespace Domains. Add it to Cloudflare, check any existing DNS and email records, then use Cloudflare’s assigned nameservers at the registrar. Follow the DNSSEC instructions shown during the change. Leave the old domain alone.
-2. Create an R2 Standard bucket exclusively for public media. Connect media.example.com as its custom domain, replacing example.com throughout this guide. Keep r2.dev disabled. Upload only the files in elements/music listed in angel/catalog.json, at the bucket root with matching filenames. The WAV masters will be downloadable by anyone. Use compressed listening copies before building if you prefer to keep the masters private.
-3. Set the object content types to audio/wav, audio/mpeg or video/mp4. Add R2 CORS rules for the final site and any preview you use. Example:
+2. Create an R2 Standard bucket exclusively for public media. Connect media.example.com as its custom domain, replacing example.com throughout this guide. Keep r2.dev disabled. Upload only the contents of r2-upload at the bucket root. Keep the four MP4 videos and MP3s under their exact names. For new WAV tracks, export a listening copy at 256 kbps using the same basename and an .mp3 extension. Keep elements/music private. The player retains the original labels.
+3. Set the object content types to audio/mpeg or video/mp4. Add R2 CORS rules for the final site and any preview you use. Example:
 
 ~~~json
 [{
-  "AllowedOrigins": ["https://example.com", "https://www.example.com"],
+  "AllowedOrigins": ["https://YOUR-SITE.netlify.app", "https://example.com", "https://www.example.com"],
   "AllowedMethods": ["GET", "HEAD"],
   "AllowedHeaders": ["Range"],
   "ExposeHeaders": ["Accept-Ranges", "Content-Length", "Content-Range"]
@@ -60,14 +60,15 @@ Keep the existing site and Railway database in place. These steps are separate f
 2. Review angel/toast-messages.txt, one line per message. From the UI root run `npm run export:toasts` after edits. Review backend/seed-angel.sql and run it against the intended database with a PostgreSQL client. This creates preset_messages_angel if needed and adds missing lines. It never deletes rows. After the first import, remove unwanted entries in the Angel table separately. Do not import Angel messages into preset_messages.
 3. Review and commit the backend changes, including new files, in that separate repository. Configure ANGEL_ORIGINS on the API service as comma-separated HTTPS origins with no paths or trailing slashes, e.g. https://example.com,https://www.example.com. Include a stable preview origin if needed. Keep the existing database connection. Deploy the changed API through its Railway project. The old origins stay allowed.
 4. The old site uses /api/stream and preset_messages. The new site gets a list from preset_messages_angel at /api/stream/angel on connection and reconnect. Each visitor sees shuffled messages. Reload for database edits. The text file supplies local and offline fallback messages. A connected empty list silences toasts. Guestbook and visitor updates are shared. Each stream connection increments the existing visitor counter.
-5. The hosted UI defaults to https://luka-api-production.up.railway.app/api. LUKA_API_BASE overrides this at build time, including the /api suffix. Check GET /guestbook?page=0&limit=5 and pagination. Test POST /guestbook on staging only. Local preview keeps its own browser-only entries.
+5. On Netlify, set LUKA_API_BASE to https://luka-api-production.up.railway.app/api only after allowing the new origin and deploying the updated backend. Include the /api suffix. Check GET /guestbook?page=0&limit=5 and pagination. Test POST /guestbook on staging only. Local preview keeps its own browser-only entries.
 
-### Build and publish
+### Netlify continuous deployment
 
-1. Use Node 22 or newer. Run `npm run build` locally after any music change to refresh angel/catalog.json. Upload the matching files to R2.
-2. In PowerShell, set `$env:MEDIA_BASE_URL = 'https://media.example.com'` with your actual hostname, then run `npm run build:site`. The output is dist. Use a fresh output folder for each release to avoid publishing retired preset files.
-3. Create a separate Cloudflare Pages project and upload **only dist** using Direct Upload. Keep backend, database scripts, working folders and originals private. Add the custom domain through Pages and choose whether to serve www too.
-4. Check the intro, song playback, seeking, videos, preset downloads, guestbook, and toasts on the final domain. Confirm the old site still works. Verify the donation button without submitting payment.
+1. Add a new project in Netlify and import meelikalukner/luka-ui-v2 from GitHub. Leave the existing site alone. Set the production branch to main, leave the base directory blank and use npm run build:netlify with the dist publish directory. netlify.toml sets these build options and Node 22.
+2. The first deploy needs no variables. Until MEDIA_BASE_URL is set, the music and video panels link out to Spotify and YouTube. The guestbook uses browser storage until LUKA_API_BASE is set. Keep the first deploy private if your team supports it.
+3. Put your Netlify HTTPS origin in R2 CORS and Railway ANGEL_ORIGINS. Add any custom site origins too. Add the public MEDIA_BASE_URL (for example https://media.example.com) and LUKA_API_BASE to the Netlify production build environment as each service is ready. Redeploy when values change. Never set database passwords or R2 keys in the frontend.
+4. Push UI changes to main to run the Netlify build and checks automatically. A failed check blocks publishing. For new media, upload listening copies and videos to R2 separately, refresh angel/catalog.json with npm run build on the machine with the complete originals, then commit the updated catalog and titles. API changes belong to the separate Railway repository.
+5. Test sound, seeking, videos, presets, guestbook pagination and notifications before announcing the site. Check that the old site still works. Stripe payments are live.
 
 ### Analytics
 

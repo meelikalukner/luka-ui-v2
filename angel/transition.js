@@ -7,7 +7,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const random = Math.random
 function mediaPath(file){
   const folder=siteConfig.mediaBase?siteConfig.mediaBase.replace(/\/$/,'')+'/':location.protocol==='file:'?'../elements/music/':'/media/'
-  return folder+encodeURIComponent(file)
+  // Keep the original label on screen, but serve only listening copies from R2.
+  const source=siteConfig.mediaBase ? file.replace(/\.wav$/i,'.mp3') : file
+  return folder+encodeURIComponent(source)
 }
 
 // Draw a handful of torn, vertically smeared text blocks on each glitch frame.

@@ -1,6 +1,8 @@
 import settings from './config.mjs'
 import {readFile, writeFile, mkdir, copyFile, readdir} from 'node:fs/promises'
 export const site=process.argv.includes('--site')
+const netlify=site && process.argv.includes('--netlify')
+const preview=netlify && !settings.mediaBase
 
 // Keep the preview self-contained and keep the original photos off the server.
 const local = name => new URL(name,import.meta.url)
@@ -18,6 +20,12 @@ const library=site ? JSON.parse(await read('catalog.json')) : (await import('./m
 if(!site && !process.argv.includes('--container') && (library.audio.length || library.video.length)){
   await writeFile(local('catalog.json'),JSON.stringify(library,null,2)+'\n')
 }
+// A first Netlify deploy can run before R2 has a public hostname.
+if(preview){
+  console.log('Set MEDIA_BASE_URL to enable the hosted player. Using Spotify and YouTube links.')
+  library.audio=[]
+  library.video=[]
+}
 const vocals=local('../elements/presets/vocals/')
 await mkdir(vocals,{recursive:true})
 export const presets=(await readdir(vocals,{withFileTypes:true}))
@@ -33,9 +41,15 @@ const homepage = (await read('home.js'))
   .replace('MEDIA_LIBRARY',()=>JSON.stringify(library).replaceAll('<','\\u003c'))
   .replace('STICKER_LIBRARY',()=>JSON.stringify(stickers))
 const config=site?settings:{measurementId:'',guestbook:false,railwayToasts:false,mediaBase:''}
+if(netlify){
+  // Connect the live guestbook only after Railway allows the Netlify origin.
+  config.guestbook=!!process.env.LUKA_API_BASE
+  config.railwayToasts=config.guestbook
+  if(config.guestbook&&!config.apiBase.startsWith('https://'))throw Error('Use HTTPS for LUKA_API_BASE')
+}
 config.introAudio=library.audio.includes('everytime 2 (mastered).wav')
 if(site){
-  if(!config.mediaBase.startsWith('https://'))throw Error('Set MEDIA_BASE_URL to the HTTPS media folder before building the hosted site.')
+  if(!preview&&!config.mediaBase.startsWith('https://'))throw Error('Set MEDIA_BASE_URL to the HTTPS media folder before building the hosted site.')
   await mkdir(local('../dist/'),{recursive:true})
   const output=local('../dist/presets/vocals/')
   await mkdir(output,{recursive:true})
