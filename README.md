@@ -72,4 +72,4 @@ Keep the existing site and Railway database in place. These steps are separate f
 
 ### Analytics
 
-Set `GA_MEASUREMENT_ID` in the new site's build environment, or replace the empty measurementId fallback in `angel/config.mjs` with your G- ID. The hosted page loads the Google tag only with a configured ID. It sends the standard page view and an open_panel event with the panel name. The custom event excludes guestbook content. The build does not include a consent banner. Review consent settings before enabling analytics, and verify with Tag Assistant.
+Netlify production sets `GA_MEASUREMENT_ID` in `netlify.toml`. Other hosted builds can supply the variable separately. With a valid ID the Google tag loads immediately and a small cookie notice appears. There is no consent gate. Google signals and ads personalization are disabled in the tag configuration. Review consent requirements and Enhanced Measurement settings before deploying.

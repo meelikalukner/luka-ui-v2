@@ -407,7 +407,6 @@ for(const button of document.querySelectorAll('[data-panel]')){
     panel.showModal()
     if(panel.id==='presets')loadDonation()
     if(panel.id==='guestbook'&&siteConfig.guestbook)loadPage(0)
-    window.gtag?.('event','open_panel',{panel_name:panel.id})
     if(panel.id==='videos')tune(0)
     if(panel.id==='music')showCurrent()
   }

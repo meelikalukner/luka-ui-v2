@@ -12,7 +12,7 @@ if(/^G-[A-Z0-9]+$/.test(gaId)){
   window.dataLayer=window.dataLayer||[]
   window.gtag=function(){window.dataLayer.push(arguments)}
   window.gtag('js',new Date())
-  window.gtag('config',gaId)
+  window.gtag('config',gaId,{allow_google_signals:false,allow_ad_personalization_signals:false})
   const tag=document.createElement('script')
   tag.async=true
   tag.src='https://www.googletagmanager.com/gtag/js?id='+gaId
@@ -29,6 +29,16 @@ if(/^G-[A-Z0-9]+$/.test(gaId)){
 </style>
 <style>
   /* HOME STYLE */
+  #traffic-note {
+    position:fixed; z-index:6; pointer-events:none;
+    top:max(8px,env(safe-area-inset-top)); left:max(10px,env(safe-area-inset-left));
+    font:11px/1.3 Arial,sans-serif; color:#fff; opacity:.85;
+  }
+  main:target ~ #traffic-note {text-shadow:0 1px 3px #000,0 0 2px #000}
+  @media(max-width:900px),(max-aspect-ratio:1/1){
+    main:target ~ #traffic-note {top:auto;bottom:max(5px,env(safe-area-inset-bottom))}
+    main:target:has(#transmission:not([hidden])) ~ #traffic-note {visibility:hidden}
+  }
 </style>
 <style>
   #intro { background:#2300ff; display:grid; place-items:center; overflow:hidden; touch-action:pinch-zoom }
@@ -226,6 +236,7 @@ if(/^G-[A-Z0-9]+$/.test(gaId)){
     Q255 82 267 67 Q275 24 295 0 Z"/>
   </clipPath>
 </svg>
+<!-- TRAFFIC NOTE -->
 <script>/* TRANSITION */</script>
 <script>(()=>{ /* HOMEPAGE */ })()</script>
 </body>

@@ -65,4 +65,6 @@ await writeFile(local(site?'../dist/index.html':'preview.html'),template
   .replace('/* HOME STYLE */',()=>styles)
   .replace('<!-- HOME -->',()=>markup)
   .replace('/* HOMEPAGE */',()=>homepage)
+  .replace('<!-- TRAFFIC NOTE -->',/^G-[A-Z0-9]+$/.test(config.measurementId.trim())
+    ? '<small id="traffic-note">we use Google Analytics cookies to measure site traffic.</small>' : '')
   .replace('/* TRANSITION */',()=>script))
