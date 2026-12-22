@@ -1,0 +1,14 @@
+{
+  "name": "luka-ui-v2",
+  "author": "meelikalukner",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "export:toasts": "node angel/export-toasts.mjs",
+    "build:site": "node angel/build.mjs --site",
+    "build": "node angel/build.mjs",
+    "dev": "node --watch-path=elements/presets --watch-path=angel/toast-messages.txt --watch-path=angel/templates --watch-path=angel/home.css --watch-path=angel/home.js --watch-path=angel/transition.js --watch-path=angel/serve.mjs --watch-path=angel/build.mjs angel/serve.mjs",
+    "start": "node angel/serve.mjs"
+  }
+}

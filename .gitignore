@@ -1,0 +1,15 @@
+.reference-*/
+.checks/
+node_modules/
+.env*
+*.log
+luka-site.zip
+dist/
+backend/
+elements/music/
+angel/preview.html
+.DS_Store
+Thumbs.db
+*.wav
+*.mp3
+*.mp4

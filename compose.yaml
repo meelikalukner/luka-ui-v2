@@ -1,0 +1,7 @@
+services:
+  site:
+    build: .
+    ports:
+      - "127.0.0.1:${PREVIEW_PORT:-3113}:3112"
+    volumes:
+      - ./elements/music:/app/elements/music:ro
