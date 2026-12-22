@@ -42,7 +42,7 @@ Keep the existing site and Railway database in place. These steps are separate f
 ### Domain and media
 
 1. Register the new domain with Squarespace Domains. Add it to Cloudflare, check any existing DNS and email records, then use Cloudflare’s assigned nameservers at the registrar. Follow the DNSSEC instructions shown during the change. Leave the old domain alone.
-2. Create an R2 Standard bucket exclusively for public media. Connect media.example.com as its custom domain, replacing example.com throughout this guide. Keep r2.dev disabled. Upload only the contents of r2-upload at the bucket root. Keep the four MP4 videos and MP3s under their exact names. For new WAV tracks, export a listening copy at 256 kbps using the same basename and an .mp3 extension. Keep elements/music private. The player retains the original labels.
+2. Create an R2 Standard bucket exclusively for public media. Connect media.example.com as its custom domain, replacing example.com throughout this guide. Keep r2.dev disabled. Upload the MP3s from r2-upload and only the MP4s listed in hostedVideos in angel/config.mjs to the bucket root. Preserve the filenames. Local previews can still play all original videos. For new WAV tracks, export a listening copy at 256 kbps using the same basename and an .mp3 extension. Keep elements/music private. The player retains the original labels.
 3. Set the object content types to audio/mpeg or video/mp4. Add R2 CORS rules for the final site and any preview you use. Example:
 
 ~~~json

@@ -1,4 +1,7 @@
 // Public settings for the separate hosted site. Never put secrets here.
+// Only videos intentionally published to the public media bucket.
+export const hostedVideos=['idonwanna.mp4','snow in april mv.mp4']
+
 export default {
   measurementId: process.env.GA_MEASUREMENT_ID || '',
   apiBase: process.env.LUKA_API_BASE || 'https://luka-api-production.up.railway.app/api',

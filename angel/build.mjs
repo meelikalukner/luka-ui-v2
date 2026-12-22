@@ -1,4 +1,4 @@
-import settings from './config.mjs'
+import settings,{hostedVideos} from './config.mjs'
 import {readFile, writeFile, mkdir, copyFile, readdir} from 'node:fs/promises'
 export const site=process.argv.includes('--site')
 const netlify=site && process.argv.includes('--netlify')
@@ -17,6 +17,7 @@ const stickers={}
 for(let id=10;id<=53;id++)stickers[id]='data:image/webp;base64,'+await base64('stickers/'+id+'.webp')
 // Hosted builds only need the list of filenames, not gigabytes of masters.
 const library=site ? JSON.parse(await read('catalog.json')) : (await import('./media.mjs')).library
+if(site)library.video=library.video.filter(name=>hostedVideos.includes(name))
 if(!site && !process.argv.includes('--container') && (library.audio.length || library.video.length)){
   await writeFile(local('catalog.json'),JSON.stringify(library,null,2)+'\n')
 }
